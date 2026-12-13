@@ -38,7 +38,7 @@ def write_version(version: str) -> None:
 
 def patch_svg(version: str) -> bool:
     text = SVG_FILE.read_text(encoding="utf-8")
-    updated = re.sub(r"FFM — v[\d.]+", f"FFM — v{version}", text)
+    updated = re.sub(r"(?:FFM|Legion Manager) — v[\d.]+", f"Legion Manager — v{version}", text)
     if updated == text:
         return False
     SVG_FILE.write_text(updated, encoding="utf-8")

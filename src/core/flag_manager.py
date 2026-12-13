@@ -1424,8 +1424,8 @@ class FlagManager:
                         flag['_status'] = 'json_only'
                 else:
                     # Process is alive but its memory stayed unreadable.
-                    log("[-] Roblox is running, but FFM couldn't read its memory to apply live flags.", (255, 100, 100))
-                    log("    Try running FFM as administrator. Your flags are in JSON and will apply on the next clean launch.", (255, 180, 100))
+                    log("[-] Roblox is running, but Legion Manager couldn't read its memory to apply live flags.", (255, 100, 100))
+                    log("    Try running Legion Manager as administrator. Your flags are in JSON and will apply on the next clean launch.", (255, 180, 100))
                     for flag in self.user_flags:
                         if flag.get('_status') != 'success' and flag.get('type', 'string') != 'string':
                             flag['_status'] = 'json_only'

@@ -130,7 +130,7 @@ def test_set_ui_theme_clears_every_skin_class():
     html = _index_text()
     start = html.find("function setUITheme")
     assert start > 0
-    chunk = html[start : start + 1800]
+    chunk = html[start : html.index("// Apply the newly selected theme class", start)]
     for cls in THEME_CLASSES:
         assert f'"{cls}"' in chunk
 

@@ -201,15 +201,15 @@ def test_rate_limited_api_falls_back_to_github_com(monkeypatch):
 
     class _Web:
         status_code = 200
-        url = "https://github.com/4anti/Roblox-Fastflag-Manager/releases/tag/v4.3.1"
+        url = "https://github.com/f3837025-collab/Roblox-Fastflag-Manager/releases/tag/v4.3.1"
 
     monkeypatch.setattr(updater, "get_current_version", lambda: "4.2.0")
     monkeypatch.setattr(updater.requests, "get",
                         lambda url, **k: _Api() if "api.github.com" in url else _Web())
     has, exe_url, ver, _ = updater.check_for_updates()
     assert has is True and ver == "4.3.1"
-    assert exe_url == ("https://github.com/4anti/Roblox-Fastflag-Manager"
-                       "/releases/download/v4.3.1/FFM_Installer.exe")
+    assert exe_url == ("https://github.com/f3837025-collab/Roblox-Fastflag-Manager"
+                       "/releases/download/v4.3.1/LegionManager_Installer.exe")
     assert updater.LAST_CHECK_OK is True
 
 
@@ -219,7 +219,7 @@ def test_no_release_tag_on_github_com_is_a_failed_check(monkeypatch):
 
     class _Web:
         status_code = 200
-        url = "https://github.com/4anti/Roblox-Fastflag-Manager/releases"
+        url = "https://github.com/f3837025-collab/Roblox-Fastflag-Manager/releases"
 
     monkeypatch.setattr(updater.requests, "get",
                         lambda url, **k: _Api() if "api.github.com" in url else _Web())

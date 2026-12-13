@@ -791,7 +791,7 @@ def load_offsets(base_addr: int, build_version: str,
             (100, 255, 200),
         )
     else:
-        log("[!] All offset sources failed - FFM cannot apply flags", (255, 100, 100))
+        log("[!] All offset sources failed - Legion Manager cannot apply flags", (255, 100, 100))
 
     _session_cache = {"base_addr": base_addr, "flags": flags, "structs": structs}
 

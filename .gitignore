@@ -89,6 +89,7 @@ plans/
 scripts/*
 !scripts/update_version.py
 !scripts/build_finalize.py
+!scripts/generate_legion_icon.py
 fflag_apply_testing/
 fflag_offset_testing/
 *.tmp
@@ -102,3 +103,6 @@ ffm_final_icon.ico
 app_icon.ico
 icon.ico
 main.pyw
+
+# Local tooling / UI-test dependencies
+.cache/

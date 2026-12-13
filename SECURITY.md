@@ -1,29 +1,38 @@
-# Security Policy
+# Legion Manager — Security Policy
 
-## Supported versions
+## Scope
 
-Only the latest minor release line receives security updates.
+Please report security problems against the current source tree (currently
+4.3.x). Older releases may have a different product name and update source;
+see the compatibility notes in [README.md](README.md).
 
-| Version | Supported          |
-| ------- | ------------------ |
-| 3.3.x   | :white_check_mark: |
-| < 3.3   | :x:                |
+Legion Manager is not affiliated with Roblox Corporation. A flag name in a
+catalog is not proof of client support, and the project makes no guarantee
+of account safety, invisibility, or performance improvements.
 
 ## Reporting a vulnerability
 
-Please **do not** open a public GitHub issue for security reports.
+Do **not** publish exploit details, private logs, or credentials in a public
+issue. Use this repository's GitHub private vulnerability reporting feature
+**if it is enabled**. If it is not available, open a minimal issue asking the
+maintainer for a private reporting channel, without disclosing the vulnerability.
 
-Instead, use GitHub's
-[private vulnerability reporting](https://docs.github.com/en/code-security/security-advisories/guidance-on-reporting-and-writing-information-about-vulnerabilities/privately-reporting-a-security-vulnerability)
-on this repository, or contact the maintainer through the project's
-Discord server (see `README.md`).
+Include privately:
 
-When reporting, please include:
+- The application version and Windows version.
+- A description of the affected component and expected vs. actual behavior.
+- Minimal reproduction information with personal information removed.
+- Relevant redacted logs or screenshots.
 
-- The affected version (see `version.json` or *Settings → About* in the app).
-- A clear description of the issue and steps to reproduce.
-- Any proof-of-concept code, logs, or screenshots, where relevant.
+Do not send passwords, tokens, session cookies, or personal Roblox account
+data. No response-time or fix-time guarantee is made.
 
-You should expect an initial acknowledgement within seven days. Fixes
-for confirmed issues are released as patch versions on the supported
-line.
+## Updates and data
+
+Legion builds check the releases of this fork, not the upstream project.
+Release artifacts are named `LegionManager_Installer.exe`. A fork without
+published releases cannot provide an installer update yet.
+
+The legacy `%USERPROFILE%\.FFlagManager` data directory and internal
+compatibility identifiers are retained deliberately. Do not delete that
+folder as part of a rename: it contains user settings, presets, and history.
