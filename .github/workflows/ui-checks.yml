@@ -1,0 +1,49 @@
+name: Legion UI checks
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+      - 'arena/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  portable-checks:
+    name: Catalog, branding and UI regressions
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install portable test dependencies
+        run: |
+          python -m pip install 'pytest>=8,<10' 'requests>=2,<3'
+          npm install --prefix .cache/catalog-check --no-save --package-lock=false jsdom@31.3.0
+      - name: Python data, docs and packaging checks
+        run: >-
+          python -m pytest -q
+          tests/test_reference_catalog.py
+          tests/test_legion_branding.py
+          tests/test_dumper_tab_markup.py
+          tests/test_logo_flag_count.py
+          tests/test_installer_wait_for_ffm.py
+          tests/test_v4_update_migration.py
+          tests/test_readme.py
+      - name: UI interaction and theme regression checks
+        env:
+          NODE_PATH: ${{ github.workspace }}/.cache/catalog-check/node_modules
+        run: node --test tests/catalog_ui.test.cjs tests/legion_themes.test.cjs
+      - name: Whitespace check
+        run: git diff --check

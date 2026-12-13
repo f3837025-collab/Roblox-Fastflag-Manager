@@ -114,9 +114,9 @@ def test_bw_theme_keeps_light_toggle():
     assert "--accent: #000000" in light_block
     start = html.find("const forceDark")
     assert start > 0
-    end = html.find("toggleTheme(false)", start)
+    end = html.find("toggleTheme(false, save)", start)
     assert end > 0
-    chunk = html[start : end + len("toggleTheme(false)")]
+    chunk = html[start : end + len("toggleTheme(false, save)")]
     assert 'theme === "bw"' not in chunk
     # Legacy first, Black & White last in the UI Theme select.
     sel = html.find('id="settings-ui-theme"')

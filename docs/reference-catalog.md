@@ -48,7 +48,7 @@ Data and packaging checks (Python standard library only):
 python -m unittest tests.test_reference_catalog -v
 ```
 
-DOM interaction checks (Node.js 22+, jsdom installed locally as disposable
+DOM interaction checks (Node.js 22.22.2+ on the Node 22 line, jsdom installed locally as disposable
 build tooling, not an application dependency):
 
 ```sh
@@ -76,3 +76,15 @@ identifiers. They are not the displayed product name. The original license
 and attribution remain intact. The old icon file is retained as a legacy
 asset; active packaging uses `legion_logo.ico`, reproducible with
 `python scripts/generate_legion_icon.py`.
+
+## Portable CI and regression fixes
+
+`Legion UI checks` runs selected portable Python tests and the two jsdom suites
+on push/PR without native Windows DLLs or the private entry point. Additional
+regressions cover invalid saved theme IDs, malformed/denied local storage,
+bounded layout dimensions, and read-only theme restoration. Loading a theme
+must not write the user's light preference back to the native settings store.
+
+`tests/test_readme.py` checks local documentation assets and anchors, preview
+labelling, badge version updates and release checkout invariants. These checks
+are not a claim that every Windows-dependent test passes.
