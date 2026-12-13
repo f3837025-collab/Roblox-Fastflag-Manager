@@ -12,10 +12,10 @@ jobs:
       contents: write
 
     steps:
-      - name: Checkout main branch
+      - name: Checkout tagged source
         uses: actions/checkout@v4
         with:
-          ref: main
+          ref: ${{ github.sha }}
           fetch-depth: 0
           token: ${{ secrets.GITHUB_TOKEN }}
 
@@ -42,7 +42,6 @@ jobs:
             echo "::error::Decoded main.pyw is empty."
             exit 1
           fi
-          head -1 main.pyw
           echo "main.pyw restored ($(wc -c < main.pyw) bytes)"
 
       - name: Set up Python
@@ -54,19 +53,6 @@ jobs:
       - name: Sync version into version.json, logo.svg, README.md, installer.iss
         shell: bash
         run: python scripts/update_version.py "${{ steps.get_version.outputs.version }}"
-
-      - name: Commit version sync back to main
-        shell: bash
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add version.json logo.svg README.md installer.iss
-          if git diff --cached --quiet; then
-            echo "Version files already in sync - nothing to commit."
-          else
-            git commit -m "chore: sync version to v${{ steps.get_version.outputs.version }} [skip ci]"
-            git push origin main
-          fi
 
       - name: Install Dependencies
         run: |

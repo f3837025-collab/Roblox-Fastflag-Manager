@@ -5106,6 +5106,10 @@
                     }
                     if (theme === "prism") theme = "neko";
                     if (theme === "pitch") theme = "bw";
+                    // Validate before changing the default splash class. Saved data
+                    // may belong to an older build, or be malformed.
+                    var themes = ["legion", "ember", "frost", "premium", "legacy", "ignite", "matrix", "cherry", "studio", "nocturne", "mocha", "vellum", "aurora", "neko", "bw"];
+                    if (themes.indexOf(theme) === -1) theme = "legion";
                     document.body.classList.remove("theme-legion");
                     if (theme && theme !== "premium") {
                         document.body.classList.add("theme-" + theme);
@@ -8030,7 +8034,12 @@
                     isConsoleCollapsed,
                     currentTheme,
                 };
-                localStorage.setItem("ffm_layout", JSON.stringify(layout));
+                try {
+                    localStorage.setItem("ffm_layout", JSON.stringify(layout));
+                } catch (error) {
+                    // Browser storage can be denied in WebView/file contexts.
+                    // The native settings store must still receive this layout.
+                }
 
                 // Save to Python backend for robust persistence
                 if (window.pywebview && pywebview.api) {
@@ -8039,25 +8048,35 @@
             }
 
             function loadLayout(s = null) {
-                // 1. Try Python settings first if provided
-                if (s) {
-                    sidebarWidth = s.sidebar_width || 240;
-                    consoleHeight = s.console_height || 180;
-                    isSidebarCollapsed = s.sidebar_collapsed || false;
-                    isConsoleCollapsed = s.console_collapsed || false;
-                    currentTheme = s.ui_theme || "legion";
+                let layout = {};
+                if (s && typeof s === "object" && !Array.isArray(s)) {
+                    layout = {
+                        sidebarWidth: s.sidebar_width,
+                        consoleHeight: s.console_height,
+                        isSidebarCollapsed: s.sidebar_collapsed,
+                        isConsoleCollapsed: s.console_collapsed,
+                        currentTheme: s.ui_theme,
+                    };
                 } else {
-                    // 2. Fallback to localStorage
-                    const saved = localStorage.getItem("ffm_layout");
-                    if (saved) {
-                        const layout = JSON.parse(saved);
-                        sidebarWidth = layout.sidebarWidth || 240;
-                        consoleHeight = layout.consoleHeight || 180;
-                        isSidebarCollapsed = layout.isSidebarCollapsed || false;
-                        isConsoleCollapsed = layout.isConsoleCollapsed || false;
-                        currentTheme = layout.currentTheme || "legion";
+                    try {
+                        const saved = JSON.parse(localStorage.getItem("ffm_layout") || "{}");
+                        if (saved && typeof saved === "object" && !Array.isArray(saved)) layout = saved;
+                    } catch (error) {
+                        // Missing/denied storage or damaged JSON: use safe defaults.
                     }
                 }
+                const boundedSize = (value, fallback, min, max) =>
+                    typeof value === "number" && Number.isFinite(value)
+                        ? Math.max(min, Math.min(value, max)) : fallback;
+                sidebarWidth = boundedSize(layout.sidebarWidth, 240, 180, 500);
+                consoleHeight = boundedSize(layout.consoleHeight, 180, 100, 500);
+                isSidebarCollapsed = layout.isSidebarCollapsed === true;
+                isConsoleCollapsed = layout.isConsoleCollapsed === true;
+                let theme = layout.currentTheme;
+                if (theme === "prism") theme = "neko";
+                if (theme === "pitch") theme = "bw";
+                const options = document.getElementById("settings-ui-theme").options;
+                currentTheme = Array.from(options).some((option) => option.value === theme) ? theme : "legion";
 
                 // Apply to DOM
                 document.querySelector(".sidebar").style.width =
@@ -8181,7 +8200,7 @@
                         forceDark &&
                         document.body.classList.contains("light-theme")
                     ) {
-                        toggleTheme(false);
+                        toggleTheme(false, save);
                         document.getElementById("settings-theme").checked =
                             false;
                     }
@@ -9965,20 +9984,14 @@
                         if (fut) fut.checked = fpsUnlockerEnabled;
                     }
 
-                    // UI Theme
-                    if (s.ui_theme) {
-                        setUITheme(s.ui_theme, false);
-                        document.getElementById("settings-ui-theme").value =
-                            currentTheme;
-                    }
-
+                    // Restore the mode first. Applying a palette-owned theme
+                    // afterwards must not be undone by a stale light preference.
                     const isLight = s.theme === "light";
                     document.getElementById("settings-theme").checked = isLight;
-                    // Backend is authoritative — toggle (not just add) so a stale
-                    // early-applied light class from the loading screen is undone.
                     document.body.classList.toggle("light-theme", isLight);
+                    setUITheme(s.ui_theme || "legion", false);
                     try {
-                        localStorage.setItem("ffm_light", isLight ? "1" : "0");
+                        localStorage.setItem("ffm_light", document.body.classList.contains("light-theme") ? "1" : "0");
                     } catch (e) {}
                     // Other settings
                     const autoUpdateToggle = document.getElementById(
@@ -10262,7 +10275,7 @@
                 }
             }
 
-            async function toggleTheme(isLight) {
+            async function toggleTheme(isLight, save = true) {
                 if (isLight) {
                     document.body.classList.add("light-theme");
                     document.body.style.background = "var(--bg-base)";
@@ -10280,7 +10293,9 @@
                 resetMatrixCanvas();
 
                 try {
-                    await pywebview.api.set_theme(isLight ? "light" : "dark");
+                    if (save && window.pywebview && pywebview.api) {
+                        await pywebview.api.set_theme(isLight ? "light" : "dark");
+                    }
                 } catch (e) {
                     console.error(e);
                 }

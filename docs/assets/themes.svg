@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="330" viewBox="0 0 1080 330" role="img" aria-labelledby="title desc">
+<title id="title">Legion theme collection: Midnight, Ember and Frost</title>
+<desc id="desc">Schematic palette previews, not screenshots of the running Windows application.</desc>
+<g transform="translate(0 0)">
+<rect x="1" y="1" width="348" height="328" rx="18" fill="#0c1020" stroke="#35405e"/>
+<text x="22" y="34" font-family="Segoe UI,Arial,sans-serif" font-size="10" letter-spacing="2" fill="#79e8cc">LEGION / MIDNIGHT</text>
+<rect x="18" y="54" width="314" height="196" rx="10" fill="#101528" stroke="#35405e"/>
+<path d="M18 85h314M94 85v165" stroke="#35405e"/>
+<rect x="29" y="65" width="9" height="9" rx="2" fill="#79e8cc"/>
+<text x="45" y="73" font-family="Segoe UI,Arial,sans-serif" font-size="8" fill="#edf1fc">Legion Manager</text>
+<rect x="28" y="98" width="55" height="17" rx="4" fill="#19213b"/>
+<path d="M36 106h32M30 133h48M30 145h38M30 157h44" stroke="#adb9d4" stroke-width="3" stroke-linecap="round"/>
+<rect x="107" y="98" width="211" height="24" rx="5" fill="#19213b"/>
+<path d="M117 110h64" stroke="#79e8cc" stroke-width="4" stroke-linecap="round"/>
+<rect x="107" y="133" width="211" height="68" rx="6" fill="#19213b"/>
+<path d="M119 149h115M119 166h162M119 183h135" stroke="#adb9d4" stroke-width="3" stroke-linecap="round" opacity=".6"/>
+<rect x="250" y="214" width="68" height="22" rx="5" fill="#79e8cc"/>
+<text x="284" y="228" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="8" fill="#10221f">Workspace</text>
+<text x="22" y="281" font-family="Segoe UI,Arial,sans-serif" font-size="18" font-weight="600" fill="#edf1fc">Midnight</text>
+<text x="22" y="306" font-family="Segoe UI,Arial,sans-serif" font-size="12" fill="#adb9d4">Indigo / Mint</text>
+<circle cx="287" cy="294" r="6" fill="#79e8cc"/><circle cx="307" cy="294" r="6" fill="#b1a5ff"/>
+</g>
+<g transform="translate(365 0)">
+<rect x="1" y="1" width="348" height="328" rx="18" fill="#161311" stroke="#594638"/>
+<text x="22" y="34" font-family="Segoe UI,Arial,sans-serif" font-size="10" letter-spacing="2" fill="#ffb07c">LEGION / EMBER</text>
+<rect x="18" y="54" width="314" height="196" rx="10" fill="#1c1815" stroke="#594638"/>
+<path d="M18 85h314M94 85v165" stroke="#594638"/>
+<rect x="29" y="65" width="9" height="9" rx="2" fill="#ffb07c"/>
+<text x="45" y="73" font-family="Segoe UI,Arial,sans-serif" font-size="8" fill="#fff2e7">Legion Manager</text>
+<rect x="28" y="98" width="55" height="17" rx="4" fill="#2a231e"/>
+<path d="M36 106h32M30 133h48M30 145h38M30 157h44" stroke="#cbb7a5" stroke-width="3" stroke-linecap="round"/>
+<rect x="107" y="98" width="211" height="24" rx="5" fill="#2a231e"/>
+<path d="M117 110h64" stroke="#ffb07c" stroke-width="4" stroke-linecap="round"/>
+<rect x="107" y="133" width="211" height="68" rx="6" fill="#2a231e"/>
+<path d="M119 149h115M119 166h162M119 183h135" stroke="#cbb7a5" stroke-width="3" stroke-linecap="round" opacity=".6"/>
+<rect x="250" y="214" width="68" height="22" rx="5" fill="#ffb07c"/>
+<text x="284" y="228" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="8" fill="#2b190f">Workspace</text>
+<text x="22" y="281" font-family="Segoe UI,Arial,sans-serif" font-size="18" font-weight="600" fill="#fff2e7">Ember</text>
+<text x="22" y="306" font-family="Segoe UI,Arial,sans-serif" font-size="12" fill="#cbb7a5">Graphite / Copper</text>
+<circle cx="287" cy="294" r="6" fill="#ffb07c"/><circle cx="307" cy="294" r="6" fill="#e7bd86"/>
+</g>
+<g transform="translate(730 0)">
+<rect x="1" y="1" width="348" height="328" rx="18" fill="#edf2f8" stroke="#b8c8dd"/>
+<text x="22" y="34" font-family="Segoe UI,Arial,sans-serif" font-size="10" letter-spacing="2" fill="#234fc0">LEGION / FROST</text>
+<rect x="18" y="54" width="314" height="196" rx="10" fill="#f8fafd" stroke="#b8c8dd"/>
+<path d="M18 85h314M94 85v165" stroke="#b8c8dd"/>
+<rect x="29" y="65" width="9" height="9" rx="2" fill="#234fc0"/>
+<text x="45" y="73" font-family="Segoe UI,Arial,sans-serif" font-size="8" fill="#1b2940">Legion Manager</text>
+<rect x="28" y="98" width="55" height="17" rx="4" fill="#f6f8fc"/>
+<path d="M36 106h32M30 133h48M30 145h38M30 157h44" stroke="#4e607b" stroke-width="3" stroke-linecap="round"/>
+<rect x="107" y="98" width="211" height="24" rx="5" fill="#f6f8fc"/>
+<path d="M117 110h64" stroke="#234fc0" stroke-width="4" stroke-linecap="round"/>
+<rect x="107" y="133" width="211" height="68" rx="6" fill="#f6f8fc"/>
+<path d="M119 149h115M119 166h162M119 183h135" stroke="#4e607b" stroke-width="3" stroke-linecap="round" opacity=".6"/>
+<rect x="250" y="214" width="68" height="22" rx="5" fill="#234fc0"/>
+<text x="284" y="228" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="8" fill="#ffffff">Workspace</text>
+<text x="22" y="281" font-family="Segoe UI,Arial,sans-serif" font-size="18" font-weight="600" fill="#1b2940">Frost</text>
+<text x="22" y="306" font-family="Segoe UI,Arial,sans-serif" font-size="12" fill="#4e607b">Ice / Cobalt</text>
+<circle cx="287" cy="294" r="6" fill="#234fc0"/><circle cx="307" cy="294" r="6" fill="#6f45b4"/>
+</g>
+</svg>

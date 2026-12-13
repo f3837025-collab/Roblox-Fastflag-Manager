@@ -119,6 +119,13 @@ begin
     Exec(ExpandConstant('{sys}\taskkill.exe'), '/F /T /IM {#MyAppExeName}', '',
       SW_HIDE, ewWaitUntilTerminated, RC);
     Sleep(1000);
+    { The shared legacy mutex may still belong to an old FFM.exe, or the
+      current process may not have exited. Never overwrite a running app. }
+    if CheckForMutexes(FFMMutex) then
+    begin
+      Log('Legion Manager is still running; cancelling installation. Close all legacy and current instances, then retry.');
+      Result := False;
+    end;
     Exit;
   end;
   while CheckForMutexes(FFMMutex) do

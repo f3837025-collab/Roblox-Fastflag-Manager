@@ -20,3 +20,11 @@ def test_setup_waits_for_ffm():
     assert "FFlagManager_SingleInstance_Mutex" in s
     assert "Result := WaitForFFMToClose(WizardSilent);" in s
     assert "taskkill.exe" in s
+
+
+def test_silent_install_aborts_if_shared_mutex_is_still_held():
+    s = _iss()
+    # A failed taskkill / old executable must never fall through as success.
+    after_kill = s[s.index("Sleep(1000);"):s.index("while CheckForMutexes")]
+    assert "if CheckForMutexes(FFMMutex) then" in after_kill
+    assert "Result := False;" in after_kill
