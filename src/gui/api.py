@@ -422,7 +422,7 @@ class Api:
             _ver = _fv() or "?"
         except Exception:
             _ver = "?"
-        log(f"[+] FFM Manager v{_ver} initialized.", (100, 255, 100))
+        log(f"[+] Legion Manager v{_ver} initialized.", (100, 255, 100))
 
         # Initialize subsystems with error recovery — UI must always load
         try:
@@ -2466,10 +2466,10 @@ class Api:
             if handler_class == "ffm":
                 self.settings['roblox_fix_mode'] = 'bootstrapper'
                 Config.save_settings(self.settings)
-                return {"state": "enabled", "message": "FFM is already the handler."}
+                return {"state": "enabled", "message": "Legion Manager is already the handler."}
             return {"state": "conflict_no_fix",
                     "message": "Another launcher is active and your Roblox version "
-                               "is fine — FFM won't take over right now."}
+                               "is fine — Legion Manager won't take over right now."}
         # Single-exe / two-modes (Froststrap model): register FFM itself as the
         # handler with the --roblox-handler arg. main.pyw dispatches that arg early
         # into the lightweight bootstrap path (apply flags + launch + exit) BEFORE
@@ -2482,7 +2482,7 @@ class Api:
         self.settings['roblox_fix_mode'] = 'bootstrapper'
         Config.save_settings(self.settings)
         return {"state": "enabled",
-                "message": "FFM will now handle Roblox launches."}
+                "message": "Legion Manager will now handle Roblox launches."}
 
     def disable_bootstrapper(self):
         """Restore the previous roblox-player handler and revert to launch-only.
@@ -2501,7 +2501,7 @@ class Api:
             # points at FFM, so the fix-mode label would lie.
             return {"state": "error",
                     "message": f"Could not restore Roblox launcher: {e}. "
-                               f"Try again or run FFM as administrator."}
+                               f"Try again or run Legion Manager as administrator."}
         self.settings['_rbx_handler_backup'] = None
         self.settings['roblox_fix_mode'] = 'launch_only'
         Config.save_settings(self.settings)

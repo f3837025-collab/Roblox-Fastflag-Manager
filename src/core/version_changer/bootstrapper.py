@@ -195,7 +195,7 @@ def register(handler_exe: str, script: Optional[str] = None) -> dict:
             prev = None  # don't back up our own stale value
         backups[scheme] = prev
         _write_command(scheme, command, handler=handler_exe)
-    log("[+] FFM registered as roblox / roblox-player handler", (100, 255, 100))
+    log("[+] Legion Manager registered as roblox / roblox-player handler", (100, 255, 100))
     return backups
 
 
@@ -219,4 +219,4 @@ def restore(backup) -> None:
     if restored:
         log("[+] Restored previous Roblox handler(s)", (100, 255, 100))
     else:
-        log("[+] Removed FFM Roblox handler(s)", (100, 255, 100))
+        log("[+] Removed Legion Manager Roblox handler(s)", (100, 255, 100))

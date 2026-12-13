@@ -81,11 +81,11 @@ def _notify_launch_blocked():
         MB_ICONWARNING_TOPMOST = 0x30 | 0x40000
         ctypes.windll.user32.MessageBoxW(
             None,
-            "FFM could not write your FastFlags into Roblox's "
+            "Legion Manager could not write your FastFlags into Roblox's "
             "ClientAppSettings.json, so Roblox was not started.\n\n"
             "Close Roblox if it is open, then try again. "
-            "Details are in the FFM log.",
-            "FFM - Roblox not started",
+            "Details are in the Legion Manager log.",
+            "Legion Manager - Roblox not started",
             MB_ICONWARNING_TOPMOST,
         )
     except Exception:

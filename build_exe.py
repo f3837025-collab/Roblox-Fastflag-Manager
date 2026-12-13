@@ -5,10 +5,13 @@ import shutil
 
 
 def build():
-    print("[*] Starting FFlag Manager build...")
+    print("[*] Starting Legion Manager build...")
     print("[!] NOTE: this produces an UNSEALED debug build. For a shippable")
-    print("[!]       release, use `..\\release.ps1` from the project root")
-    print("[!]       instead. That path seals the tree before PyInstaller.")
+    print("[!]       release, use the Build and Release workflow, which finalizes")
+    print("[!]       build assets before packaging and runs the self-check.")
+    if not os.path.isfile("main.pyw"):
+        raise SystemExit("Missing main.pyw: this checkout does not include the entry point. "
+                         "See README.md before building Legion Manager.")
 
     # 1. Clean previous build output
     for folder in ['build', 'dist']:
@@ -25,7 +28,7 @@ def build():
 
     # 3. Define paths
     script_path = "main.pyw"
-    icon_file = "ffm_v3_logo.ico"
+    icon_file = "legion_logo.ico"
 
     # 4. Build command. Invoke via `<python> -m PyInstaller` so we don't
     # depend on the pyinstaller.exe shim being on PATH (it often isn't on
@@ -42,7 +45,7 @@ def build():
         f"--add-data=version.json{separator}.",
         f"--add-data=src/data{separator}src/data",
         f"--add-data=main.pyw{separator}.",
-        "--name=FFM",
+        "--name=LegionManager",
         "--noconfirm",
         "--clean",
         script_path,
@@ -52,8 +55,8 @@ def build():
     subprocess.check_call(cmd)
 
     print("\n[+] Build Complete!")
-    print(f"[+] Application folder: {os.path.abspath('dist/FFM')}")
-    print("[+] EXE path: dist/FFM/FFM.exe")
+    print(f"[+] Application folder: {os.path.abspath('dist/LegionManager')}")
+    print("[+] EXE path: dist/LegionManager/LegionManager.exe")
 
 if __name__ == "__main__":
     build()

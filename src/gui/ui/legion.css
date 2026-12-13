@@ -1,0 +1,144 @@
+/* Legion collection. Palette ownership is explicit, including when a legacy
+   light-mode preference is present. Old theme IDs and storage remain intact. */
+body.theme-legion, body.theme-ember, body.theme-frost {
+    --font-ui: "FFM Inter", "Segoe UI", sans-serif;
+    --font-display: "FFM Inter", "Segoe UI", sans-serif;
+    --font-mono: "FFM Plex Mono", Consolas, monospace;
+    --radius: 8px;
+    --radius-lg: 14px;
+    --title-weight: 600;
+    --title-track: -.3px;
+    font-family: var(--font-ui);
+    background: var(--bg-base);
+    color: var(--text);
+}
+body.theme-legion {
+    --bg-base: #0c1020;
+    --bg-sidebar: #101528;
+    --bg-panel: #141a30;
+    --bg-card: #19213b;
+    --bg-elevated: #202a46;
+    --bg-hover: #242e4b;
+    --bg-input: #0e1426;
+    --bg-selected: #203d41;
+    --border: #27304b;
+    --border-light: #35405e;
+    --text: #edf1fc;
+    --text-dim: #adb9d4;
+    --text-dark: #95a4c1;
+    --accent: #79e8cc;
+    --accent-hover: #a2f4df;
+    --accent-dim: #418d80;
+    --accent-glow: rgba(121, 232, 204, .16);
+    --purple: #b1a5ff;
+    --purple-hover: #c5bdff;
+    --success: #85e2b6;
+    --warning: #f1cb88;
+    --error: #ff9ca9;
+    --btn-ink: #10221f;
+    --legion-secondary: #b1a5ff;
+    --legion-shadow: 0 10px 32px rgba(0, 0, 0, .14);
+}
+body.theme-ember {
+    --bg-base: #161311;
+    --bg-sidebar: #1c1815;
+    --bg-panel: #221d19;
+    --bg-card: #2a231e;
+    --bg-elevated: #352c25;
+    --bg-hover: #403329;
+    --bg-input: #191512;
+    --bg-selected: #4b3022;
+    --border: #41352c;
+    --border-light: #594638;
+    --text: #fff2e7;
+    --text-dim: #cbb7a5;
+    --text-dark: #baa18b;
+    --accent: #ffb07c;
+    --accent-hover: #ffccaa;
+    --accent-dim: #b97950;
+    --accent-glow: rgba(255, 176, 124, .14);
+    --purple: #e7bd86;
+    --purple-hover: #f4d7b1;
+    --success: #b6d698;
+    --warning: #f0cb7c;
+    --error: #ffa5a0;
+    --btn-ink: #2b190f;
+    --legion-secondary: #e7bd86;
+    --legion-shadow: 0 10px 32px rgba(0, 0, 0, .12);
+}
+body.theme-frost {
+    color-scheme: light;
+    --bg-base: #edf2f8;
+    --bg-sidebar: #f8fafd;
+    --bg-panel: #ffffff;
+    --bg-card: #f6f8fc;
+    --bg-elevated: #e6edf7;
+    --bg-hover: #dde7f5;
+    --bg-input: #ffffff;
+    --bg-selected: #dce9fb;
+    --border: #d4deec;
+    --border-light: #b8c8dd;
+    --text: #1b2940;
+    --text-dim: #4e607b;
+    --text-dark: #586b86;
+    --accent: #234fc0;
+    --accent-hover: #1b409f;
+    --accent-dim: #6e8ac6;
+    --accent-glow: rgba(35, 79, 192, .12);
+    --purple: #6f45b4;
+    --purple-hover: #593591;
+    --success: #226747;
+    --warning: #835108;
+    --error: #b42d43;
+    --btn-ink: #ffffff;
+    --legion-secondary: #6f45b4;
+    --legion-shadow: 0 8px 24px rgba(28, 48, 80, .06);
+}
+body.theme-legion, body.theme-ember { color-scheme: dark; }
+:is(.theme-legion, .theme-ember, .theme-frost) .titlebar { background: var(--bg-sidebar); border-bottom: 1px solid var(--border); height: 48px; }
+:is(.theme-legion, .theme-ember, .theme-frost) .titlebar-title { letter-spacing: -.4px; font-weight: 650; }
+:is(.theme-legion, .theme-ember, .theme-frost) .titlebar-icon { border-radius: 9px; background: var(--accent); color: var(--btn-ink); box-shadow: none; font-weight: 800; }
+:is(.theme-legion, .theme-ember, .theme-frost) .loader-logo { background: var(--accent) !important; color: var(--btn-ink) !important; box-shadow: none !important; }
+:is(.theme-legion, .theme-ember, .theme-frost) .sidebar { backdrop-filter: none; -webkit-backdrop-filter: none; box-shadow: none; }
+:is(.theme-legion, .theme-ember, .theme-frost) .sidebar-search { padding: 16px 12px; }
+:is(.theme-legion, .theme-ember, .theme-frost) .tab-bar { background: var(--bg-sidebar); }
+:is(.theme-legion, .theme-ember, .theme-frost) .config-panel { margin: 12px; border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--legion-shadow); overflow: hidden; }
+:is(.theme-legion, .theme-ember, .theme-frost) .config-header { background: var(--bg-panel); padding: 14px 16px; }
+:is(.theme-legion, .theme-ember, .theme-frost) .config-title { font-size: 13px; font-weight: 600; }
+:is(.theme-legion, .theme-ember, .theme-frost) .config-item { border-radius: 6px; }
+:is(.theme-legion, .theme-ember, .theme-frost) .btn { box-shadow: none; font-weight: 600; }
+:is(.theme-legion, .theme-ember, .theme-frost) .btn-primary { color: var(--btn-ink); background: var(--accent); border-color: transparent; box-shadow: none; }
+:is(.theme-legion, .theme-ember, .theme-frost) .btn-primary:hover:not(:disabled) { color: var(--btn-ink); background: var(--accent-hover); box-shadow: 0 2px 12px var(--accent-glow); }
+:is(.theme-legion, .theme-ember, .theme-frost) .btn-secondary { color: var(--legion-secondary); background: var(--bg-elevated); border-color: var(--border-light); }
+:is(.theme-legion, .theme-ember, .theme-frost) .btn-danger { background: var(--bg-panel); color: var(--error); border-color: var(--border-light); }
+:is(.theme-legion, .theme-ember, .theme-frost) .btn-danger:hover:not(:disabled) { border-color: var(--error); background: var(--bg-hover); }
+:is(.theme-legion, .theme-ember, .theme-frost) .settings-section { border: 1px solid var(--border); box-shadow: var(--legion-shadow); border-radius: 12px; }
+:is(.theme-legion, .theme-ember, .theme-frost) .catalog-hero { padding: 10px 0; }
+:is(.theme-legion, .theme-ember, .theme-frost) .catalog-stats { box-shadow: var(--legion-shadow); }
+:is(.theme-legion, .theme-ember, .theme-frost) .console-panel { background: var(--bg-input); }
+:is(.theme-legion, .theme-ember, .theme-frost) :is(button, input, select, textarea):focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+:is(.theme-legion, .theme-ember, .theme-frost) ::selection { color: var(--btn-ink); background: var(--accent); }
+:is(.theme-legion, .theme-ember, .theme-frost) ::-webkit-scrollbar-thumb { background: var(--border-light); border-radius: 10px; }
+
+/* Small live-selection cards; existing themes remain available in the select. */
+.legion-theme-gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 16px 0 20px; }
+.legion-theme-card { text-align: left; color: var(--text); font-family: var(--font-ui); padding: 8px; border: 1px solid var(--border-light); border-radius: 10px; background: var(--bg-panel); cursor: pointer; display: flex; flex-direction: column; gap: 6px; transition: border-color 150ms ease, background 150ms ease; }
+.legion-theme-card:hover { border-color: var(--accent-dim); }
+.legion-theme-card[aria-pressed="true"] { border-color: var(--accent); background: var(--bg-selected); box-shadow: 0 0 0 1px var(--accent); }
+.legion-theme-card strong { font-size: 12px; margin: 2px 3px 0; }
+.legion-theme-card > span:last-child { color: var(--text-dim); font-size: 10px; margin: 0 3px 3px; }
+.legion-theme-preview { position: relative; height: 65px; border-radius: 6px; overflow: hidden; background: var(--preview-bg); display: flex; flex-direction: column; justify-content: center; gap: 6px; padding: 13px 12px 13px 32%; }
+.legion-theme-preview::before { content: ""; position: absolute; inset: 0 76% 0 0; background: var(--preview-side); border-right: 1px solid var(--preview-line); }
+.legion-theme-preview i { display: block; background: var(--preview-line); height: 4px; width: 88%; border-radius: 3px; }
+.legion-theme-preview i:first-child { background: var(--preview-accent); width: 56%; }
+.legion-theme-preview i:last-child { width: 70%; }
+.legion-preview-midnight { --preview-bg: #19213b; --preview-side: #101528; --preview-line: #35405e; --preview-accent: #79e8cc; }
+.legion-preview-ember { --preview-bg: #2a231e; --preview-side: #1c1815; --preview-line: #594638; --preview-accent: #ffb07c; }
+.legion-preview-frost { --preview-bg: #ffffff; --preview-side: #e6edf7; --preview-line: #d4deec; --preview-accent: #234fc0; }
+@media (max-width: 600px) { .legion-theme-gallery { gap: 8px; } .legion-theme-preview { height: 48px; } }
+@media (prefers-reduced-motion: reduce) {
+    .legion-theme-card { transition: none; }
+    :is(.theme-legion, .theme-ember, .theme-frost) *,
+    :is(.theme-legion, .theme-ember, .theme-frost) *::before,
+    :is(.theme-legion, .theme-ember, .theme-frost) *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}

@@ -935,7 +935,7 @@ class RobloxManager:
         return {
             2: "the Roblox executable is missing",
             3: "the Roblox path is invalid",
-            5: "access denied — try running FFM as administrator",
+            5: "access denied — try running Legion Manager as administrator",
             740: "Roblox needs administrator privileges (UAC)",
             1223: "the launch was cancelled",
         }.get(err, "Windows could not start the process")

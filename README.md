@@ -1,188 +1,154 @@
 <div align="center">
-  <img src="logo.svg" alt="Roblox FastFlag Manager" width="600">
-</div>
+  <img src="logo.svg" alt="Legion Manager — менеджер FastFlags для Windows" width="900">
 
-<div align="center">
+# Legion Manager
 
-![Version](https://img.shields.io/badge/version-v4.3.2-blue.svg)
-[![Discord][shield-discord-server]][discord-invite]
-![Platform](https://img.shields.io/badge/platform-Windows-white.svg)
-![Modifiable FFlags](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2F4anti%2FRoblox-Fastflag-Manager%2Fmain%2Fbadges%2Ffflags.json)
+**Твои настройки. Твоё рабочее пространство.**
 
-</div>
+![Version](https://img.shields.io/badge/version-v4.3.2-79e8cc)
+![Platform](https://img.shields.io/badge/platform-Windows_10%2F11-b1a5ff)
+![License](https://img.shields.io/badge/license-PolyForm_Noncommercial-adb9d4)
 
-<div align="center">
-  <b>A lightweight, open-source, high-performance FastFlag Manager giving you complete control over Roblox FastFlags.</b><br>
-  Optimized for everything from high-end to low-end hardware.
-</div>
-
-<br>
-
-<div align="center">
-  <img src="https://i.ibb.co/JRQF7LzY/Menu-Picture-Normal-just-the-starting.png" alt="Roblox FastFlag Manager Main Interface" width="800">
-</div>
-
----
-
-## 📑 Table of Contents
-
-- [✨ Showcase](#showcase)
-- [✨ Key Features](#key-features)
-- [🌿 Supported Bootstrappers](#variants)
-- [📥 Installation](#installation)
-- [🎮 How to Use](#how-to-use)
-- [💬 Discord Server](#community--support)
-- [⭐ Star History](#star-history)
-- [⚖️ License](#license)
-
----
-
-<div>
-
-## <a name="showcase"></a>✨ Showcase
-
-</div>
-
-<details open>
-  <summary><b>View Features in Action</b></summary>
-  <br>
-  <div>
-    <table border="0">
-      <tr>
-        <td valign="top">
-          <img src="https://i.ibb.co/CNKnS9b/Menu-pic-2-with-white-matrix-theme.png" alt="Matrix Theme" width="450"><br>
-          <b>🎨 Dynamic Themes</b><br>
-          <i>Personalize your experience with themes like White Matrix.</i>
-        </td>
-        <td valign="top">
-          <img src="https://i.ibb.co/XkJtMs8r/right-click-menu-pic.png" alt="Context Menu" width="450"><br>
-          <b>⚡ Advanced Controls</b><br>
-          <i>Powerful right-click menus for rapid flag management and offsets.</i>
-        </td>
-      </tr>
-    </table>
-  </div>
-</details>
-
----
-
-<div>
-
-## <a name="key-features"></a>✨ Key Features
-
-| | Feature | Description |
-|:---:|:---|:---|
-| ⛑️ | **Bloxstrap & Variants Support** | Interfaces with multiple bootstrappers simultaneously |
-| ⚡ | **Instant Indexing** | Search through thousands of FFlags in milliseconds |
-| 🛠️ | **Smart Presets** | Create, merge, and toggle complex configurations instantly |
-| 🧩 | **Bindable FastFlags** | Assign keybinds to toggle or cycle specific FastFlags |
-| 🛰️ | **Update Proof** | Automated code and FFlag offset updates |
-| ☘️ | **Manual / Auto Updates** | Switch between auto and manual update control |
-| 🎨 | **Rich UI Themes** | Beautiful aesthetic themes for a seamless experience |
-| 🔒 | **Secure & Undetectable** | Reliable, trace-free deployment pipeline with stealth |
-| 📦 | **Standalone Installer** | Pre-compiled Windows executable, no Python required |
+[Установка](#установка) · [Возможности](#возможности) · [Темы](#темы) · [Разработка](#разработка) · [Лицензия](#лицензия-и-авторство)
 
 </div>
 
 ---
 
-<div>
+**Legion Manager** — Windows-приложение для организации FastFlags Roblox,
+пресетов и пользовательских конфигураций. Новый интерфейс Legion сочетает
+спокойные панели, выразительные акценты и локальные шрифты без зависимости
+от внешнего CDN.
 
-## <a name="variants"></a>🌿 Supported Bootstrappers
+> **Важно:** Legion Manager не является продуктом Roblox Corporation и не
+> связан с ней. Наличие флага в каталоге не подтверждает его поддержку или
+> эффект в текущей версии Roblox. Изменение настроек может приводить к
+> нестабильной работе; гарантий безопасности аккаунта, производительности
+> или «незаметности» нет. Соблюдайте правила платформы.
 
-| Variant | Supported |
-| :--- | :---: |
-| **Bloxstrap** | ✅ |
-| **Voidstrap** | ✅ |
-| **Fishstrap** | ✅ |
-| **Others** | ✅ |
+## Возможности
 
-</div>
+| Раздел | Для чего нужен |
+| --- | --- |
+| **Editor** | Поиск по известным названиям и управление своей конфигурацией |
+| **Presets** | Организация, импорт и экспорт наборов настроек |
+| **Catalog** | Отдельный справочник дополнительных названий с поиском и фильтрами |
+| **Settings** | Оформление, история и настройки приложения |
+| **Темы Legion** | Три новые согласованные палитры и сохранённые классические темы |
 
----
+### Справочник дополнительных названий
 
-<div>
+Во вкладку **Catalog** импортирован предоставленный список `доп.txt`:
 
-## <a name="installation"></a>📥 Installation
+- **589** уникальных названий; **267** повторов удалено;
+- поиск без учёта регистра, фильтры Boolean / Integer, копирование названий;
+- **350** названий не совпали со встроенным каталогом при сравнении без префикса типа;
+- быстрый переход — **Ctrl+K**.
 
-### <a name="windows-installer"></a>Windows Installer (Recommended)
+Это **справочный, непроверенный список**, а не набор включённых настроек.
+Типы выведены из префиксов; значения и адреса не добавлены. Записи не
+попадают автоматически в рабочую конфигурацию и не применяются к клиенту.
+Сравнение выполнено со снимком `version-a6be0dc9d0dd480e`, а не с текущим
+состоянием Roblox.
 
-1. Navigate to the **[Releases](../../releases)** page of this repository.
-2. Download the latest `FFM_Installer.exe`.
-3. Run the executable and follow the setup instructions.
-4. Launch the application from the Start menu.
+[Происхождение данных и устройство каталога →](docs/reference-catalog.md)
 
-</div>
+## Темы
 
-<div>
+Выберите тему в **Settings → Application → UI Theme** или нажмите на
+карточку одной из новых палитр.
 
-### <a name="build-from-source"></a>Building from Source (For Developers)
+| Тема | Характер |
+| --- | --- |
+| **Legion Midnight** | Индиго, мятный акцент, мягкий фиолетовый. По умолчанию для новых настроек |
+| **Ember** | Тёплый графит и медь, приглушённые контуры |
+| **Frost** | Светлые холодные поверхности и кобальтовый акцент |
 
-**Prerequisites:** [Python 3.10+](https://www.python.org/downloads/) · [Git](https://git-scm.com/downloads) · [Microsoft C++ Build Tools](https://visualstudio.microsoft.com/visual-cpp-build-tools/) *(Desktop development with C++ workload)*
+Новые темы имеют собственные палитры: отдельный переключатель Light Mode
+для них скрыт. Классические темы остаются доступными, сохранённый выбор
+не заменяется принудительно. Предусмотрены видимый клавиатурный фокус и
+сокращение анимаций при системном `prefers-reduced-motion`.
 
-</div>
+## Установка
 
-```bash
-git clone https://github.com/4anti/Roblox-Fastflag-Manager.git
+1. Откройте [Releases этого репозитория](../../releases).
+2. **Если сборка Legion уже опубликована**, скачайте `LegionManager_Installer.exe`.
+3. Установите и запустите **Legion Manager** из меню «Пуск».
+
+Переименование в исходниках само по себе не создаёт новый установщик.
+Старые релизы могут содержать прежнее название и оформление.
+
+### Существующие настройки
+
+Папка **`%USERPROFILE%\.FFlagManager`** сохранена намеренно: там находятся
+настройки, пресеты и история предыдущих версий. Внутренние ключи хранилища
+и идентификатор единственного экземпляра также сохранены для совместимости.
+Перед обновлением рекомендуется сделать резервную копию этой папки.
+
+Источником проверки обновлений теперь служит **этот форк**, а не исходный
+проект. Если здесь ещё нет релизов, проверка обновлений может сообщить об
+их отсутствии или ошибке. Установка старого релиза исходного проекта не
+обновит приложение до Legion edition.
+
+## Разработка
+
+**Целевая платформа:** Windows 10/11, Python 3.10+, Microsoft Edge WebView2.
+
+```powershell
+git clone https://github.com/f3837025-collab/Roblox-Fastflag-Manager.git
 cd Roblox-Fastflag-Manager
-pip install -r requirements.txt
-python main.pyw
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
 ```
 
----
+**Текущее ограничение исходников:** `main.pyw` не включён в репозиторий.
+Существующий release workflow восстанавливает его из секрета
+`MAIN_PYW_B64`. Поэтому этот checkout сам по себе не обеспечивает полный
+запуск или сборку приложения; нужен совместимый entry point от
+сопровождающего. Не копируйте секреты в issues или переписку.
 
-<div>
+Когда entry point доступен:
 
-## <a name="how-to-use"></a>🎮 How to Use
+```powershell
+python main.pyw
+# Отладочная сборка; не заменяет релизный pipeline:
+python build_exe.py
+```
 
-| Step | Action | Description |
-| :---: | :--- | :--- |
-| 1 | **Search** | Use the search bar to find specific FFlags or browse by category |
-| 2 | **Presets** | Drag and drop presets, reorder them, and share them |
-| 3 | **Keybinds** | Assign hotkeys to toggle specific flags or presets instantly while in-game |
-| 4 | **Apply** | Click the *Apply* button to inject settings into your Roblox client |
+Результат упаковки: `dist/LegionManager/LegionManager.exe`.
+Inno Setup использует `installer.iss` для создания
+`LegionManager_Installer.exe`. Сборка и установка Windows не проверяются
+простым просмотром HTML.
 
-</div>
+### Проверки
 
----
+```powershell
+python -m pip install pytest
+python -m pytest -q
+# Изолированные проверки данных каталога без GUI-зависимостей:
+python -m unittest tests.test_reference_catalog -v
+```
 
-<div>
+Полный набор содержит платформенные тесты и требует соответствующего
+окружения. DOM-проверки нового интерфейса и дополнительные ограничения
+описаны в [документации каталога](docs/reference-catalog.md).
 
-## <a name="community--support"></a>💬 Discord Community & Support
+## Обратная связь
 
-Join the official Discord for support, preset sharing, and community discussion.
+Для ошибок используйте [Issues этого репозитория](../../issues).
+Приложите версию приложения, версию Windows, шаги воспроизведения и
+обезличенный фрагмент журнала. Не публикуйте личные данные и токены.
 
-[**Join the Discord Server →**](https://discord.gg/ECekjAkQu7)
+О проблемах безопасности сообщайте приватно — см. [SECURITY.md](SECURITY.md).
 
-</div>
+## Лицензия и авторство
 
----
+**Legion Manager** — переименованная и изменённая редакция
+[Roblox-Fastflag-Manager](https://github.com/4anti/Roblox-Fastflag-Manager).
+Исходный проект: **4anti / 4nti**. Оригинальные уведомления об авторских
+правах и лицензии сохранены.
 
-<div>
-
-## <a name="star-history"></a>⭐ Star History
-
-<a href="https://www.star-history.com/?repos=4anti%2FRoblox-Fastflag-Manager&type=timeline&legend=bottom-right">
- <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=4anti/Roblox-Fastflag-Manager&type=timeline&theme=dark&legend=bottom-right&sealed_token=xgPKRazom_r-a2oO6wMpovaLVDfDLRzznnKRijber25QM5NzfXkYf3pYCOA-m92NejtEHnjsxDz-ZNMbWpDqh9m2LSDjIPWI7V6pgFoeF0piPiXBliMQSznMHFjR85MitR4ELoY7UyYbXJlX9zFYICBjJoLnmNxiAGaHffNQKF-vy1Y3m8hExJePUx99" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=4anti/Roblox-Fastflag-Manager&type=timeline&legend=bottom-right&sealed_token=xgPKRazom_r-a2oO6wMpovaLVDfDLRzznnKRijber25QM5NzfXkYf3pYCOA-m92NejtEHnjsxDz-ZNMbWpDqh9m2LSDjIPWI7V6pgFoeF0piPiXBliMQSznMHFjR85MitR4ELoY7UyYbXJlX9zFYICBjJoLnmNxiAGaHffNQKF-vy1Y3m8hExJePUx99" />
-   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=4anti/Roblox-Fastflag-Manager&type=timeline&legend=bottom-right&sealed_token=xgPKRazom_r-a2oO6wMpovaLVDfDLRzznnKRijber25QM5NzfXkYf3pYCOA-m92NejtEHnjsxDz-ZNMbWpDqh9m2LSDjIPWI7V6pgFoeF0piPiXBliMQSznMHFjR85MitR4ELoY7UyYbXJlX9zFYICBjJoLnmNxiAGaHffNQKF-vy1Y3m8hExJePUx99" />
- </picture>
-</a>
-
----
-
-<div>
-
-## <a name="license"></a>⚖️ License
-
-This project is licensed under the **PolyForm Noncommercial License 1.0.0**. Noncommercial use only — see [`LICENSE`](LICENSE) for the full terms.
-
----
-
-*Developed by **4anti** with ❤️ for the Roblox community.*
-
-</div>
-
-[shield-discord-server]: https://img.shields.io/discord/1487010055931953152?logo=discord&logoColor=white&label=discord&color=aaaaa
-[discord-invite]:  https://discord.gg/HnqyxsAXhz
+Лицензия: **PolyForm Noncommercial 1.0.0** — только некоммерческое
+использование в рамках её условий. Полный текст: [LICENSE](LICENSE).
+История исходного проекта: [CHANGELOG.md](CHANGELOG.md).

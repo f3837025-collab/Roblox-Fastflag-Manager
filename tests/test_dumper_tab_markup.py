@@ -41,7 +41,7 @@ def test_dumper_is_the_fourth_tab_button():
     # Same set switchTab's querySelectorAll(".tab-btn") returns, in order.
     buttons = re.findall(r'class="tab-btn[^"]*"[^>]*onclick="switchTab\(\'(\w+)\'\)"',
                          html)
-    assert buttons == ["editor", "presets", "settings", "dumper"]
+    assert buttons == ["editor", "presets", "settings", "dumper", "catalog"]
 
 
 def test_sidebar_toggle_is_not_a_tab_button():
@@ -190,7 +190,7 @@ def test_hiding_the_tab_keeps_switchtab_indices_stable():
     html = _index_text()
     buttons = re.findall(
         r'class="tab-btn[^"]*"[^>]*onclick="switchTab\(\'(\w+)\'\)"', html)
-    assert buttons == ["editor", "presets", "settings", "dumper"]
+    assert buttons == ["editor", "presets", "settings", "dumper", "catalog"]
 
 
 def test_credits_live_behind_the_question_mark():

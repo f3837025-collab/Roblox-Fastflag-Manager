@@ -123,7 +123,8 @@ def _compute_integrity(settings, app_dir):
 
 
 class Config:
-    APP_NAME = "FFlag Manager"
+    APP_NAME = "Legion Manager"
+    # Legacy location deliberately retained: rebranding must not lose user data.
     APP_DIR = Path(os.path.expanduser("~")) / ".FFlagManager"
 
     SETTINGS_FILE = APP_DIR / "settings.json"
@@ -137,6 +138,7 @@ class Config:
     KNOWN_FLAGS_FILE = APP_DIR / "known_flags.json"
 
     DEFAULT_SETTINGS = {
+        "ui_theme": "legion",
         "auto_apply": True,
         "window_width": 1380,
         "window_height": 780,

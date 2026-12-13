@@ -170,7 +170,7 @@ class MainWindow:
         # + WebView2 rendered a blank/gray window when created with hidden=True
         # and the tray fallback couldn't recover it reliably.
         self.window = webview.create_window(
-            title='FFlag Manager',
+            title='Legion Manager',
             url=ui_path,
             js_api=self.api,
             width=width,
@@ -179,7 +179,7 @@ class MainWindow:
             resizable=True,
             frameless=True,
             easy_drag=False,  # We handle drag in HTML via -webkit-app-region
-            background_color='#0a0a0f',
+            background_color='#0c1020',
         )
 
         # Give the API a reference to the window and this app instance
@@ -213,22 +213,11 @@ class MainWindow:
         """Generate a 64x64 icon that matches the UI logo style."""
         width = 64
         height = 64
-        # Theme colors
-        accent = (0, 212, 170) # #00d4aa
-        padding = 4
-        radius = 12
-        white = (255, 255, 255)
-        
-        # Create image with transparency support
         image = Image.new('RGBA', (width, height), (0, 0, 0, 0))
         dc = ImageDraw.Draw(image)
-        dc.rounded_rectangle([padding, padding, width - padding, height - padding], radius=radius, fill=accent)
-        dc.rectangle([14, 18, 20, 46], fill=white) # Stem
-        dc.rectangle([14, 18, 32, 24], fill=white) # Top
-        dc.rectangle([14, 30, 28, 35], fill=white) # Mid
-        dc.rectangle([34, 18, 40, 46], fill=white) # Stem
-        dc.rectangle([34, 18, 52, 24], fill=white) # Top
-        dc.rectangle([34, 30, 48, 35], fill=white) # Mid
+        dc.rounded_rectangle([3, 3, 61, 61], radius=15, fill=(12, 16, 32))
+        dc.polygon([(19, 16), (28, 16), (28, 40), (47, 40), (42, 49), (19, 49)], fill=(121, 232, 204))
+        dc.polygon([(38, 16), (48, 16), (43, 25), (33, 25)], fill=(159, 148, 255))
         return image
 
     def _setup_tray(self):
@@ -247,7 +236,7 @@ class MainWindow:
             self.tray_icon = pystray.Icon(
                 "ffm",
                 self._create_icon_image(),
-                "FFlag Manager",
+                "Legion Manager",
                 menu
             )
         except Exception as e:

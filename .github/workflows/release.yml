@@ -87,7 +87,7 @@ jobs:
       - name: Verify frozen build self-check
         shell: pwsh
         run: |
-          $exe = "dist\FFM\FFM.exe"
+          $exe = "dist\LegionManager\LegionManager.exe"
           if (-not (Test-Path $exe)) {
             Write-Error "Expected $exe not produced by PyInstaller."
             exit 1
@@ -134,7 +134,7 @@ jobs:
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          files: FFM_Installer.exe
+          files: LegionManager_Installer.exe
           body_path: release_body.md
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

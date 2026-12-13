@@ -9,12 +9,12 @@ import requests
 from src.utils.logger import log
 
 VERSION_FILE = "version.json"
-GITHUB_API = "https://api.github.com/repos/4anti/Roblox-Fastflag-Manager/releases/latest"
+GITHUB_API = "https://api.github.com/repos/f3837025-collab/Roblox-Fastflag-Manager/releases/latest"
 # Used when the API refuses: it allows only 60 unauthenticated requests per hour
 # per IP (shared behind one router), then answers 403. github.com pages are not
 # under that limit; /releases/latest redirects to /releases/tag/<tag>.
-GITHUB_WEB = "https://github.com/4anti/Roblox-Fastflag-Manager"
-INSTALLER_ASSET = "FFM_Installer.exe"
+GITHUB_WEB = "https://github.com/f3837025-collab/Roblox-Fastflag-Manager"
+INSTALLER_ASSET = "LegionManager_Installer.exe"
 
 # Below this the download is an error page or a cut-off transfer, not Setup.
 MIN_INSTALLER_BYTES = 100000
